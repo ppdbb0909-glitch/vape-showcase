@@ -92,6 +92,12 @@
   .rule{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem}
   .rule b{display:block;font-size:1.3rem;font-weight:900;margin-bottom:.35rem}
   .rule p{margin:0;color:var(--muted);line-height:1.55;font-size:.92rem}
+  .payment-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+  .pay-slot{border:1.5px dashed var(--line);border-radius:var(--radius);background:var(--surface-2);color:var(--muted);padding:1.25rem 1rem;text-align:center;opacity:.65;cursor:not-allowed;user-select:none}
+  .pay-slot svg{width:30px;height:30px;display:block;margin:0 auto .55rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .pay-slot b{display:block;font-size:1rem;font-weight:800;color:var(--muted)}
+  .pay-slot span{display:inline-block;margin-top:.45rem;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:.2rem .6rem}
+  .payment-note{margin:1rem 0 0;color:var(--muted);font-size:.92rem;line-height:1.6}
   .contact-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;display:flex;gap:1rem;flex-wrap:wrap;align-items:center;justify-content:space-between}
   .contact-box p{margin:0;line-height:1.6;color:var(--muted);max-width:36rem}
   .contact-box a.btn{background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:800;border-radius:999px;padding:.7rem 1.3rem}
@@ -144,6 +150,7 @@
     .sheet-visual{position:relative}
     .sheet-visual img{aspect-ratio:auto;height:min(46vh,420px)}
     .picker{grid-template-columns:repeat(3,1fr)}
+    .payment-grid{grid-template-columns:repeat(2,1fr)}
   }
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
 </style>
@@ -159,6 +166,7 @@
       <a href="#products" id="nav-products">Products</a>
       <a href="#flavours" id="nav-flavours">Flavours</a>
       <a href="#compliance" id="nav-compliance">EU Notes</a>
+      <a href="#payment" id="nav-payment">Payment</a>
       <a href="#contact" id="nav-contact">Contact</a>
     </nav>
     <span class="display-only" id="display-only">Display only — no online sales</span>
@@ -217,6 +225,30 @@
     </div>
   </section>
 
+  <section class="block" id="payment">
+    <h2 id="payment-title">Payment — coming soon</h2>
+    <p class="sub" id="payment-sub">Online payment is not enabled yet. This showcase is display-only, so there is no checkout and nothing can be ordered or paid for through this website. The payment methods below are reserved for a future launch.</p>
+    <div class="payment-grid">
+      <div class="pay-slot" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg>
+        <b id="pay-card">Card</b><span class="pay-status">Coming soon</span>
+      </div>
+      <div class="pay-slot" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20.5 8.6 4h5.2a4.6 4.6 0 0 1 .6 9.1H10l-.7 7.4H7z"/><path d="M10.2 16.9h3.4a3.9 3.9 0 0 0 .6-7.7"/></svg>
+        <b>PayPal</b><span class="pay-status">Coming soon</span>
+      </div>
+      <div class="pay-slot" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.8 18.6h2.4"/></svg>
+        <b>Apple Pay</b><span class="pay-status">Coming soon</span>
+      </div>
+      <div class="pay-slot" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.8 18.6h2.4"/></svg>
+        <b>Google Pay</b><span class="pay-status">Coming soon</span>
+      </div>
+    </div>
+    <p class="payment-note" id="payment-note">These slots are placeholders only — they are not clickable and do not accept payment. For product enquiries, please use the contact section below.</p>
+  </section>
+
   <section class="block" id="contact">
     <h2 id="contact-title">Questions about a product?</h2>
     <div class="contact-box">
@@ -269,7 +301,11 @@ var I18N = {
   en: {
     warnTop: "Warning: These products contain nicotine. Nicotine is an addictive chemical. · Adults only (18+)",
     brandSub: "Product Showcase",
-    navProducts: "Products", navFlavours: "Flavours", navCompliance: "EU Notes", navContact: "Contact",
+    navProducts: "Products", navFlavours: "Flavours", navCompliance: "EU Notes", navPayment: "Payment", navContact: "Contact",
+    paymentTitle: "Payment — coming soon",
+    paymentSub: "Online payment is not enabled yet. This showcase is display-only, so there is no checkout and nothing can be ordered or paid for through this website. The payment methods below are reserved for a future launch.",
+    payCard: "Card", payStatus: "Coming soon",
+    paymentNote: "These slots are placeholders only — they are not clickable and do not accept payment. For product enquiries, please use the contact section below.",
     displayOnly: "Display only — no online sales",
     heroTitle: "Two ranges,<br><em>42 flavours in one place.</em>",
     heroLede: "A product showcase for adult customers in Europe. ALIBARBAR with 26 flavour options and IGET BAR PLUS (6000+ Puffs) with 16 — open a product and pick a flavour to see it up close. This catalogue is for viewing only; nothing is sold through this website.",
@@ -309,7 +345,11 @@ var I18N = {
   zh: {
     warnTop: "警告：本产品含有尼古丁。尼古丁是一种成瘾性化学物质。· 仅限成年人（18+）",
     brandSub: "产品展示",
-    navProducts: "产品", navFlavours: "口味", navCompliance: "欧盟说明", navContact: "联系我们",
+    navProducts: "产品", navFlavours: "口味", navCompliance: "欧盟说明", navPayment: "支付", navContact: "联系我们",
+    paymentTitle: "支付 — 即将开通",
+    paymentSub: "在线支付尚未开通。本站仅供展示，没有结账功能，无法通过本网站下单或付款。以下支付方式为后续上线预留的位置。",
+    payCard: "银行卡", payStatus: "即将开通",
+    paymentNote: "以上仅为预留位置——不可点击，也不能用于付款。如需咨询产品，请使用下方联系方式。",
     displayOnly: "仅展示 — 不提供在线销售",
     heroTitle: "两款产品，<br><em>42 个口味一站看全。</em>",
     heroLede: "面向欧洲成年客户的产品展示站。ALIBARBAR 共 26 个口味，IGET BAR PLUS（6000+ 口）共 16 个口味——点开任意产品挑选口味，即可放大查看。本目录仅供查看，本站不销售任何产品。",
@@ -614,7 +654,10 @@ function applyLang(lang){
   document.title = t.title;
   setText('warn-top', t.warnTop);
   setText('brand-sub', t.brandSub);
-  setText('nav-products', t.navProducts); setText('nav-flavours', t.navFlavours); setText('nav-compliance', t.navCompliance); setText('nav-contact', t.navContact);
+  setText('nav-products', t.navProducts); setText('nav-flavours', t.navFlavours); setText('nav-compliance', t.navCompliance); setText('nav-payment', t.navPayment); setText('nav-contact', t.navContact);
+  setText('payment-title', t.paymentTitle); setText('payment-sub', t.paymentSub); setText('pay-card', t.payCard); setText('payment-note', t.paymentNote);
+  var payStatus = document.querySelectorAll('.pay-status');
+  for(var ps=0;ps<payStatus.length;ps++){ payStatus[ps].textContent = t.payStatus; }
   setText('display-only', t.displayOnly);
   document.getElementById('hero-title').innerHTML = t.heroTitle;
   setText('hero-lede', t.heroLede);
